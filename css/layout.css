@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Huellas de Esperanza — Layout responsivo de las páginas del sistema
+   Actividad 6 · Desarrollo de Sistemas Informáticos · UTM 2026-2
+   Autor: Bruno Vite Santos
+
+   Se carga DESPUÉS de ui-kit/style.css: reutiliza sus variables (:root)
+   y componentes (.btn, .card, .badge, .input, .select...) y aquí solo se
+   define la estructura de las páginas con Flexbox, CSS Grid y Media Queries.
+   Enfoque "mobile first": los estilos base son para móvil y los
+   @media (min-width) agregan columnas en tablet y escritorio.
+
+   Índice
+   1. Estructura general (body en grid: cabecera / contenido / pie)
+   2. Cabecera y barra de navegación (Flexbox)
+   3. Contenido principal y secciones
+   4. Dashboard (index.html) — CSS Grid
+   5. Formulario (reportar.html)
+   6. Tabla de rescates (rescates.html)
+   7. Pie de página
+   8. Media Queries: tablet (≥ 768 px) y escritorio (≥ 1024 px)
+   ========================================================================== */
+
+
+/* 1. ESTRUCTURA GENERAL --------------------------------------------------- */
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;      /* cabecera, contenido, pie */
+}
+
+.contenedor {
+  width: min(100% - 2rem, 1100px);        /* fluido, con tope en escritorio */
+  margin-inline: auto;
+}
+
+/* Enlace para saltar al contenido (accesibilidad con teclado) */
+.saltar {
+  position: absolute;
+  left: var(--espacio-2);
+  top: -100px;
+  z-index: 10;
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-secundario);
+  color: var(--color-texto);
+  font-weight: 700;
+  border-radius: var(--radio-sm);
+}
+
+.saltar:focus { top: var(--espacio-2); }
+
+
+/* 2. CABECERA Y NAVEGACIÓN (FLEXBOX) -------------------------------------- */
+.cabecera {
+  color: #ffffff;
+  background: linear-gradient(120deg, var(--color-primario-oscuro), var(--color-primario));
+  border-bottom: 5px solid var(--color-secundario);
+}
+
+.cabecera__barra {
+  display: flex;
+  flex-direction: column;                 /* móvil: todo apilado */
+  gap: var(--espacio-3);
+  padding-block: var(--espacio-4);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.marca img {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.marca h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.marca p {
+  margin: 0;
+  font-size: var(--texto-sm);
+  opacity: 0.9;
+}
+
+/* Menú: en móvil (< 768 px) los enlaces se apilan verticalmente */
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: var(--espacio-2) var(--espacio-3);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;                    /* evita cortar "Reportar rescate" */
+  text-decoration: none;
+  border-radius: var(--radio-md);
+  transition: background-color var(--transicion);
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Página actual: se resalta con el color secundario */
+.menu a[aria-current="page"] {
+  color: var(--color-texto);
+  background-color: var(--color-secundario);
+}
+
+
+/* 3. CONTENIDO PRINCIPAL --------------------------------------------------- */
+.principal {
+  padding-block: var(--espacio-6);
+}
+
+.bloque {
+  margin-bottom: var(--espacio-6);
+  padding: var(--espacio-4);
+  background: var(--color-superficie);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.bloque > h2 {
+  padding-bottom: var(--espacio-2);
+  border-bottom: 2px solid var(--color-primario-claro);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+}
+
+.acciones .btn {
+  flex: 1 1 100%;                         /* móvil: botones a todo el ancho */
+}
+
+
+/* 4. DASHBOARD (index.html) — CSS GRID ------------------------------------ */
+.bienvenida {
+  display: grid;
+  gap: var(--espacio-4);
+  align-items: center;
+}
+
+.bienvenida figure {
+  margin: 0;
+  text-align: center;
+}
+
+.bienvenida img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.bienvenida figcaption {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Tarjetas de resumen: 1 columna en móvil, 3 en escritorio */
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-4);
+}
+
+.dato {
+  padding: var(--espacio-4) var(--espacio-6);
+}
+
+.dato h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.dato__cifra {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-primario);
+}
+
+.dato--alerta .dato__cifra { color: var(--color-error); }
+
+
+/* 5. FORMULARIO (reportar.html) ------------------------------------------- */
+.formulario {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.formulario fieldset {
+  min-width: 0;                           /* evita que el fieldset desborde */
+  margin: 0;
+  padding: var(--espacio-4);
+  border: 2px solid var(--color-primario-claro);
+  border-radius: var(--radio-md);
+}
+
+.formulario legend {
+  padding-inline: var(--espacio-2);
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+/* Opciones de urgencia: botones de radio como "píldoras" en fila flexible */
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+}
+
+.opcion {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.opcion input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-primario);
+}
+
+/* :has() resalta la opción elegida */
+.opcion:has(input:checked) {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario-claro);
+}
+
+.opcion:has(input:focus-visible) {
+  box-shadow: var(--anillo-foco);
+}
+
+.formulario .textarea { min-height: 140px; }
+
+
+/* 6. TABLA DE RESCATES (rescates.html) ------------------------------------ */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.tabla caption {
+  margin-bottom: var(--espacio-2);
+  font-weight: 700;
+  text-align: left;
+  color: var(--color-primario-oscuro);
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--espacio-2) var(--espacio-3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla thead th {
+  color: #ffffff;
+  background-color: var(--color-primario);
+}
+
+.tabla tbody tr:nth-child(even) {
+  background-color: var(--color-fondo);
+}
+
+/* Móvil: cada fila se convierte en una tarjeta y cada celda muestra su
+   título con attr(data-titulo). Así no hay scroll horizontal. */
+.tabla thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.tabla tr {
+  display: block;
+  margin-bottom: var(--espacio-3);
+  border: 1px solid #e4e7eb;
+  border-left: 5px solid var(--color-primario);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
+}
+
+.tabla th[scope="row"],
+.tabla td {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--espacio-2);
+}
+
+.tabla th[scope="row"]::before,
+.tabla td::before {
+  content: attr(data-titulo);
+  font-weight: 700;
+  color: var(--color-texto-suave);
+}
+
+.tabla td .badge { justify-self: start; }   /* el badge no se estira en la grilla */
+
+.tabla tr[data-urgencia="alta"]  { border-left-color: var(--color-error); }
+.tabla tr[data-urgencia="media"] { border-left-color: var(--color-advertencia); }
+.tabla tr[data-urgencia="baja"]  { border-left-color: var(--color-exito); }
+
+.categorias {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.categorias .card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+
+/* 7. PIE DE PÁGINA -------------------------------------------------------- */
+.pie-sitio {
+  padding-block: var(--espacio-6);
+  font-size: var(--texto-sm);
+  color: #dfe9e2;
+  background-color: var(--color-primario-oscuro);
+}
+
+.pie-sitio .contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.pie-sitio p,
+.pie-sitio address { margin: 0; font-style: normal; }
+
+.pie-sitio a { color: var(--color-secundario); }
+
+
+/* 8. MEDIA QUERIES -------------------------------------------------------- */
+
+/* Tablet: 768 px o más */
+@media (min-width: 768px) {
+  /* Cabecera en una fila: marca a la izquierda, menú a la derecha */
+  .cabecera__barra {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* El menú pasa de vertical a horizontal */
+  .menu ul { flex-direction: row; }
+
+  .bloque { padding: var(--espacio-6); }
+
+  .acciones .btn { flex: 0 1 auto; }
+
+  .resumen,
+  .categorias { grid-template-columns: repeat(2, 1fr); }
+
+  .opcion { flex: 1 1 0; }
+
+  .formulario { grid-template-columns: repeat(2, 1fr); }
+  .formulario .completo { grid-column: 1 / -1; }
+
+  /* La tabla vuelve a su forma normal */
+  .tabla thead {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+
+  .tabla tr {
+    display: table-row;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .tabla th[scope="row"],
+  .tabla td { display: table-cell; }
+
+  .tabla th[scope="row"]::before,
+  .tabla td::before { content: none; }
+
+  .tabla tbody tr { border-bottom: 1px solid #e4e7eb; }
+
+  .pie-sitio .contenedor {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
+
+/* Escritorio: 1024 px o más */
+@media (min-width: 1024px) {
+  .marca h1 { font-size: 1.6rem; }
+
+  .bienvenida { grid-template-columns: 3fr 2fr; }
+
+  .resumen,
+  .categorias { grid-template-columns: repeat(3, 1fr); }
+}
