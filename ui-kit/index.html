@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Librería de componentes UI (Design System) del sistema de rescate y adopción animal Huellas de Esperanza.">
+  <title>UI Kit | Huellas de Esperanza</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Encabezado del Design System -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <img src="../assets/img/logo.svg" alt="Logo de Huellas de Esperanza" width="64" height="64">
+      <div>
+        <h1>UI Kit · Huellas de Esperanza</h1>
+        <p>Librería de componentes del Sistema de Control de Rescate y Adopción Animal</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- 1. Paleta de colores (variables de :root) -->
+    <section class="seccion" aria-labelledby="t-paleta">
+      <h2 id="t-paleta">1. Paleta de colores</h2>
+      <p>Cada color es una variable CSS definida en <code>:root</code>; para cambiar la línea gráfica basta con editar un solo valor.</p>
+      <ul class="paleta">
+        <li class="muestra"><div class="muestra__color" style="--muestra: var(--color-primario)"></div><p><strong>Primario</strong><br><code>--color-primario</code></p></li>
+        <li class="muestra"><div class="muestra__color" style="--muestra: var(--color-secundario)"></div><p><strong>Secundario</strong><br><code>--color-secundario</code></p></li>
+        <li class="muestra"><div class="muestra__color" style="--muestra: var(--color-exito)"></div><p><strong>Éxito</strong><br><code>--color-exito</code></p></li>
+        <li class="muestra"><div class="muestra__color" style="--muestra: var(--color-error)"></div><p><strong>Error</strong><br><code>--color-error</code></p></li>
+        <li class="muestra"><div class="muestra__color" style="--muestra: var(--color-advertencia)"></div><p><strong>Advertencia</strong><br><code>--color-advertencia</code></p></li>
+        <li class="muestra"><div class="muestra__color" style="--muestra: var(--color-info)"></div><p><strong>Información</strong><br><code>--color-info</code></p></li>
+      </ul>
+    </section>
+
+    <!-- 2. Botones -->
+    <section class="seccion" aria-labelledby="t-botones">
+      <h2 id="t-botones">2. Botones</h2>
+      <p>Clase base <code>.btn</code> más un modificador de color. Pase el mouse o use la tecla <kbd>Tab</kbd> para ver los estados <code>:hover</code> y <code>:focus</code>.</p>
+      <div class="fila">
+        <button type="button" class="btn btn--primario">Registrar rescate</button>
+        <button type="button" class="btn btn--secundario">Ver adopciones</button>
+        <button type="button" class="btn btn--peligro">Eliminar caso</button>
+        <button type="button" class="btn btn--contorno">Cancelar</button>
+        <button type="button" class="btn btn--primario" disabled>Deshabilitado</button>
+      </div>
+      <div class="fila mt-4">
+        <button type="button" class="btn btn--primario btn--sm">Pequeño</button>
+        <a class="btn btn--secundario btn--sm" href="#t-tarjetas">Enlace con estilo de botón</a>
+      </div>
+    </section>
+
+    <!-- 3. Formularios -->
+    <section class="seccion" aria-labelledby="t-formularios">
+      <h2 id="t-formularios">3. Formularios</h2>
+      <p>Campos <code>.input</code>, <code>.select</code> y <code>.textarea</code> dentro de un contenedor <code>.campo</code>. Al recibir el foco muestran un sombreado verde.</p>
+      <form class="formulario-demo" action="#" onsubmit="return false">
+        <div class="campo">
+          <label class="campo__etiqueta" for="nombre">Nombre del animal</label>
+          <input class="input" type="text" id="nombre" name="nombre" placeholder="Ej. Canela">
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="especie">Especie</label>
+          <select class="select" id="especie" name="especie">
+            <option value="">Seleccione…</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Fauna silvestre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="urgencia">Urgencia</label>
+          <select class="select" id="urgencia" name="urgencia">
+            <option>Alta</option>
+            <option selected>Media</option>
+            <option>Baja</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="correo">Correo de contacto</label>
+          <input class="input" type="email" id="correo" name="correo" placeholder="nombre@correo.com" aria-describedby="ayuda-correo">
+          <span class="campo__ayuda" id="ayuda-correo">Se marca en rojo si el formato no es válido.</span>
+        </div>
+        <div class="campo campo--completo">
+          <label class="campo__etiqueta" for="descripcion">Descripción del hallazgo</label>
+          <textarea class="textarea" id="descripcion" name="descripcion" placeholder="Estado de salud, lugar donde se encontró…"></textarea>
+        </div>
+        <div class="fila">
+          <button type="submit" class="btn btn--primario">Guardar</button>
+          <button type="reset" class="btn btn--contorno">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Tarjetas -->
+    <section class="seccion" aria-labelledby="t-tarjetas">
+      <h2 id="t-tarjetas">4. Tarjetas (cards)</h2>
+      <p>La clase <code>.card</code> agrupa la información del animal con sombra y bordes redondeados; el atributo <code>data-urgencia</code> colorea el borde superior.</p>
+      <div class="grilla">
+
+        <article class="card" data-urgencia="alta">
+          <div class="card__media" aria-hidden="true">🐶</div>
+          <div class="card__cuerpo">
+            <h3 class="card__titulo">Perrito de la calle Bolívar</h3>
+            <p class="card__meta">Caso R-001 · Perro</p>
+            <span class="badge badge--alta">Urgencia alta</span>
+            <span class="badge badge--tratamiento">En tratamiento</span>
+            <dl class="card__datos">
+              <dt>Edad</dt><dd>2 años aprox.</dd>
+              <dt>Hallazgo</dt><dd>Herida en pata trasera y desnutrición.</dd>
+            </dl>
+          </div>
+          <div class="card__pie">
+            <a class="btn btn--primario btn--sm" href="#">Ver ficha</a>
+            <button type="button" class="btn btn--contorno btn--sm">Editar</button>
+          </div>
+        </article>
+
+        <article class="card" data-urgencia="media">
+          <div class="card__media" aria-hidden="true">🐱</div>
+          <div class="card__cuerpo">
+            <h3 class="card__titulo">Gatita del mercado</h3>
+            <p class="card__meta">Caso R-002 · Gato</p>
+            <span class="badge badge--media">Urgencia media</span>
+            <span class="badge badge--rescatado">Rescatado</span>
+            <dl class="card__datos">
+              <dt>Edad</dt><dd>6 meses</dd>
+              <dt>Hallazgo</dt><dd>Deshidratada, sin heridas visibles.</dd>
+            </dl>
+          </div>
+          <div class="card__pie">
+            <a class="btn btn--primario btn--sm" href="#">Ver ficha</a>
+            <button type="button" class="btn btn--contorno btn--sm">Editar</button>
+          </div>
+        </article>
+
+        <article class="card" data-urgencia="baja">
+          <div class="card__media" aria-hidden="true">🐕</div>
+          <div class="card__cuerpo">
+            <h3 class="card__titulo">Cachorro de la vía a Chamanga</h3>
+            <p class="card__meta">Caso R-004 · Perro</p>
+            <span class="badge badge--baja">Urgencia baja</span>
+            <span class="badge badge--adopcion">En adopción</span>
+            <dl class="card__datos">
+              <dt>Edad</dt><dd>4 meses</dd>
+              <dt>Hallazgo</dt><dd>Sano, abandonado en la carretera.</dd>
+            </dl>
+          </div>
+          <div class="card__pie">
+            <a class="btn btn--secundario btn--sm" href="#">Adoptar</a>
+            <button type="button" class="btn btn--contorno btn--sm">Editar</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 5. Badges -->
+    <section class="seccion" aria-labelledby="t-badges">
+      <h2 id="t-badges">5. Badges de urgencia y estado</h2>
+      <p>Etiquetas <code>.badge</code> con un modificador. Además del color llevan texto y un punto, para que se entiendan sin depender solo del color.</p>
+      <h3>Urgencia del caso</h3>
+      <div class="fila">
+        <span class="badge badge--alta">Alta</span>
+        <span class="badge badge--media">Media</span>
+        <span class="badge badge--baja">Baja</span>
+      </div>
+      <h3 class="mt-4">Estado del animal</h3>
+      <div class="fila">
+        <span class="badge badge--rescatado">Rescatado</span>
+        <span class="badge badge--tratamiento">En tratamiento</span>
+        <span class="badge badge--adopcion">En adopción</span>
+        <span class="badge badge--adoptado">Adoptado</span>
+      </div>
+    </section>
+
+    <!-- 6. Alertas -->
+    <section class="seccion" aria-labelledby="t-alertas">
+      <h2 id="t-alertas">6. Alertas</h2>
+      <div class="pila">
+        <div class="alerta alerta--exito" role="status"><span class="alerta__icono" aria-hidden="true">✔</span><p>El rescate R-005 se registró correctamente.</p></div>
+        <div class="alerta alerta--advertencia" role="status"><span class="alerta__icono" aria-hidden="true">!</span><p>Hay 4 casos de urgencia alta sin veterinario asignado.</p></div>
+        <div class="alerta alerta--error" role="alert"><span class="alerta__icono" aria-hidden="true">✖</span><p>No se pudo guardar: falta la especie del animal.</p></div>
+        <div class="alerta" role="status"><span class="alerta__icono" aria-hidden="true">i</span><p>La jornada de adopción será el sábado a las 09:00.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Huellas de Esperanza · UI Kit v1.0 · Bruno Vite Santos — Universidad Técnica de Manabí</p>
+  </footer>
+
+</body>
+</html>
