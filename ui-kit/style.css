@@ -154,3 +154,175 @@ code {
 }
 
 
+/* 4. BOTONES -------------------------------------------------------------- */
+/* Clase base compartida: los modificadores solo cambian los colores */
+.btn {
+  --btn-fondo: var(--color-primario);
+  --btn-fondo-hover: var(--color-primario-oscuro);
+  --btn-texto: #ffffff;
+  --btn-borde: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-height: 44px;                       /* objetivo táctil accesible */
+  padding: var(--espacio-2) var(--espacio-6);
+  font: 600 var(--texto-base) / 1.2 var(--fuente-base);
+  color: var(--btn-texto);
+  background-color: var(--btn-fondo);
+  border: 2px solid var(--btn-borde);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transicion), box-shadow var(--transicion),
+              transform var(--transicion);
+}
+
+.btn:hover {
+  background-color: var(--btn-fondo-hover);
+  box-shadow: var(--sombra-md);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Modificadores de color */
+.btn--primario { /* usa los valores por defecto de .btn */ }
+
+.btn--secundario {
+  --btn-fondo: var(--color-secundario);
+  --btn-fondo-hover: var(--color-secundario-oscuro);
+  --btn-texto: var(--color-texto);
+}
+
+.btn--peligro {
+  --btn-fondo: var(--color-error);
+  --btn-fondo-hover: var(--color-error-oscuro);
+}
+
+.btn--contorno {
+  --btn-fondo: transparent;
+  --btn-fondo-hover: var(--color-primario-claro);
+  --btn-texto: var(--color-primario);
+  --btn-borde: var(--color-primario);
+}
+
+/* Modificadores de tamaño */
+.btn--sm {
+  min-height: 36px;
+  padding: var(--espacio-1) var(--espacio-4);
+  font-size: var(--texto-sm);
+}
+
+.btn--bloque {
+  width: 100%;
+}
+
+
+/* 5. FORMULARIOS ---------------------------------------------------------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin-bottom: var(--espacio-4);
+}
+
+.campo--completo {
+  grid-column: 1 / -1;     /* ocupa todas las columnas del formulario */
+}
+
+.campo__etiqueta {
+  font-weight: 600;
+  font-size: var(--texto-sm);
+}
+
+.campo__ayuda {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Estilo común para input, select y textarea */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-3);
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Flecha propia para el select */
+.select {
+  appearance: none;
+  padding-right: var(--espacio-8);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-texto-suave) 50%),
+                    linear-gradient(135deg, var(--color-texto-suave) 50%, transparent 50%);
+  background-position: right 18px center, right 12px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #8a96a3;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--color-texto-suave);
+}
+
+/* Sombreado al recibir el foco (clic o teclado) */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px rgba(47, 111, 62, 0.20);
+}
+
+/* Validación: solo se marca cuando el usuario ya escribió algo */
+.input:not(:placeholder-shown):invalid {
+  border-color: var(--color-error);
+  background-color: var(--color-error-claro);
+}
+
+.input:not(:placeholder-shown):valid {
+  border-color: var(--color-exito);
+}
+
+.input:disabled,
+.select:disabled {
+  background-color: #eef1f3;
+  cursor: not-allowed;
+}
+
+
