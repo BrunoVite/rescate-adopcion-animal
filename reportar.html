@@ -25,55 +25,70 @@
       <h2 id="titulo-form">Reportar un animal rescatado</h2>
       <p>Complete el formulario con los datos del caso. Los campos marcados con * son obligatorios.</p>
 
-      <form action="rescates.html" method="get">
-        <fieldset>
-          <legend>Datos del caso</legend>
+      <article aria-labelledby="titulo-ficha">
+        <h3 id="titulo-ficha">Ficha de ingreso del animal</h3>
+        <form action="rescates.html" method="get">
+          <fieldset>
+            <legend>Datos del caso</legend>
+
+            <p>
+              <label for="titulo">Título del caso o nombre provisional *</label><br>
+              <input type="text" id="titulo" name="titulo" required minlength="3" maxlength="60" placeholder="Ej.: Perrito de la calle Bolívar">
+            </p>
+
+            <p>
+              <label for="categoria">Categoría *</label><br>
+              <select id="categoria" name="categoria" required>
+                <option value="">-- Seleccione una categoría --</option>
+                <option value="perros">Perros</option>
+                <option value="gatos">Gatos</option>
+                <option value="fauna-silvestre">Fauna Silvestre</option>
+              </select>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Nivel de urgencia médica *</legend>
+            <p>
+              <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
+              <label for="urgencia-alta">Alta</label>
+            </p>
+            <p>
+              <input type="radio" id="urgencia-media" name="urgencia" value="media">
+              <label for="urgencia-media">Media</label>
+            </p>
+            <p>
+              <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
+              <label for="urgencia-baja">Baja</label>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Estado del animal</legend>
+            <p>
+              <label for="descripcion">Descripción detallada del estado en que se encontró *</label><br>
+              <textarea id="descripcion" name="descripcion" rows="6" cols="50" required minlength="10" maxlength="500" placeholder="Describa heridas, comportamiento, lugar del hallazgo, etc."></textarea>
+            </p>
+          </fieldset>
 
           <p>
-            <label for="titulo">Título del caso o nombre provisional *</label><br>
-            <input type="text" id="titulo" name="titulo" required minlength="3" maxlength="60" placeholder="Ej.: Perrito de la calle Bolívar">
+            <button type="submit">Registrar rescate</button>
+            <button type="reset">Limpiar formulario</button>
           </p>
+        </form>
+      </article>
+    </section>
 
-          <p>
-            <label for="categoria">Categoría *</label><br>
-            <select id="categoria" name="categoria" required>
-              <option value="">-- Seleccione una categoría --</option>
-              <option value="perros">Perros</option>
-              <option value="gatos">Gatos</option>
-              <option value="fauna-silvestre">Fauna Silvestre</option>
-            </select>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Nivel de urgencia médica *</legend>
-          <p>
-            <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
-            <label for="urgencia-alta">Alta</label>
-          </p>
-          <p>
-            <input type="radio" id="urgencia-media" name="urgencia" value="media">
-            <label for="urgencia-media">Media</label>
-          </p>
-          <p>
-            <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
-            <label for="urgencia-baja">Baja</label>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Estado del animal</legend>
-          <p>
-            <label for="descripcion">Descripción detallada del estado en que se encontró *</label><br>
-            <textarea id="descripcion" name="descripcion" rows="6" cols="50" required minlength="10" maxlength="500" placeholder="Describa heridas, comportamiento, lugar del hallazgo, etc."></textarea>
-          </p>
-        </fieldset>
-
-        <p>
-          <button type="submit">Registrar rescate</button>
-          <button type="reset">Limpiar formulario</button>
-        </p>
-      </form>
+    <section aria-labelledby="titulo-recomendaciones">
+      <h2 id="titulo-recomendaciones">Antes de reportar</h2>
+      <article>
+        <h3>Recomendaciones para el rescatista</h3>
+        <ul>
+          <li>Mantenga una distancia prudente si el animal está asustado o herido.</li>
+          <li>Anote el lugar exacto y la hora del hallazgo.</li>
+          <li>No le dé medicamentos sin indicación de un veterinario.</li>
+        </ul>
+      </article>
     </section>
   </main>
 
