@@ -1,0 +1,29 @@
+{
+  "name": "huellas-backend",
+  "version": "1.0.0",
+  "description": "API REST del Sistema de Control de Rescate y Adopción Animal",
+  "type": "module",
+  "private": true,
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node ../db/semilla.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "author": "Bruno Duvan Vite Santos",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.14.2"
+  }
+}
